@@ -1,7 +1,7 @@
 {
   "name": "meetupstation-api",
   "version": "1.0.0",
-  "description": "A dead simple WebRTC signalling handler",
+  "description": "The stupid WebRTC signalling",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/meetupstation/meetupstation-api.git"
@@ -13,7 +13,9 @@
   },
   "homepage": "https://github.com/meetupstation/meetupstation-api#readme",
   "devDependencies": {
-    "@types/node": "^22.15.21",
-    "typescript": "^5.8.3"
+    "@types/node": "^22.20.7",
+    "eslint": "^10.14.0",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.72.1"
   }
 }

@@ -88,7 +88,7 @@ async function encodedStorage(
     }
 
     const storage = {
-        rooms: [],
+        rooms: {},
         rtcConfiguration: {
             iceServers: iceServers,
             iceTransportPolicy: iceTransportPolicy
@@ -100,7 +100,11 @@ async function encodedStorage(
 
 function loginPage(message = '') {
     // action="login" is relative, so it posts back to the same prefix
-    // ("/v3/api/login" -> "/v3/api/login") whatever the proxy path is
+    // ("/v1/api/login" -> "/v1/api/login") whatever the proxy path is
+    const turnstile = process.env.TURNSTILE_SITE_KEY ? `
+        <div class="cf-turnstile" data-sitekey="${process.env.TURNSTILE_SITE_KEY}" data-action="login">
+        </div>` :
+        '';
     return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,6 +113,7 @@ function loginPage(message = '') {
     <title>Meetup Station Login</title>
 </head>
 <body>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <form method="post" action="login">
         <p>${message}</p>
         <p><input type="text" name="username" placeholder="username"
@@ -116,6 +121,7 @@ function loginPage(message = '') {
         <p><input type="password" name="password" placeholder="password"
             autocomplete="current-password" required></p>
         <p><button type="submit">Log in</button></p>
+        ${turnstile}
     </form>
 </body>
 </html>
@@ -432,6 +438,37 @@ function main() {
                 const form = new URLSearchParams(await getBody(request));
                 const username = form.get('username') ?? '';
                 const password = form.get('password') ?? '';
+
+                if (process.env.TURNSTILE_SITE_KEY) {
+                    const turnstile_token = form.get('cf-turnstile-response');
+                    if (!turnstile_token) {
+                        throw new Error('turnstile be blessed');
+                    }
+                    const verifyResponse = await fetch(
+                        'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+                        {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded'
+                            },
+                            body: new URLSearchParams({
+                                secret: process.env.TURNSTILE_SECRET || '',
+                                response: turnstile_token
+                            })
+                        }
+                    );
+
+                    const verification = await verifyResponse.json();
+                    const expectedHostname = new URL(
+                        `http://${request.headers.host}`
+                    ).hostname;
+
+                    if (!verification.success ||
+                        verification.hostname !== expectedHostname ||
+                        verification.action !== 'login') {
+                        throw new Error('turnstile be so blessed');
+                    }
+                }
 
                 const users = JSON.parse(await fs.readFile(users_file, 'utf8'));
 

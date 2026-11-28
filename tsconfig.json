@@ -114,6 +114,7 @@
 {
   "compilerOptions": {
     "target": "ES2023",
+    "types": ["node"],
     // "module": "ESNext",
     "module": "commonjs",
     // "lib": [],
