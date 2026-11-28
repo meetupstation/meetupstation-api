@@ -459,13 +459,12 @@ function main() {
                     );
 
                     const verification = await verifyResponse.json();
-                    const expectedHostname = new URL(
-                        `http://${request.headers.host}`
-                    ).hostname;
 
+                    // rely on reverse proxy providing the host header
                     if (!verification.success ||
-                        verification.hostname !== expectedHostname ||
+                        verification.hostname !== request.headers.host ||
                         verification.action !== 'login') {
+                        console.error(verification);
                         throw new Error('turnstile be so blessed');
                     }
                 }
