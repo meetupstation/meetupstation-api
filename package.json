@@ -8,14 +8,15 @@
   },
   "author": "Tigran Ghahramanyan",
   "license": "MIT",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/meetupstation/meetupstation-api/issues"
   },
   "homepage": "https://github.com/meetupstation/meetupstation-api#readme",
   "devDependencies": {
-    "@types/node": "^22.20.7",
-    "eslint": "^10.14.0",
-    "typescript": "^5.8.3",
-    "typescript-eslint": "^8.72.1"
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

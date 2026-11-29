@@ -15,10 +15,6 @@ export default tseslint.config(
             '**/*.ts'
         ],
 
-        languageOptions: {
-            parser: tseslint.parser
-        },
-
         rules: {
             '@typescript-eslint/no-unused-vars': ['error', {
                 argsIgnorePattern: '^_',

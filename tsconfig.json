@@ -115,8 +115,8 @@
   "compilerOptions": {
     "target": "ES2023",
     "types": ["node"],
-    // "module": "ESNext",
-    "module": "commonjs",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     // "lib": [],
     "outDir": "./build",
     "noUnusedLocals": true,
